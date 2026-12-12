@@ -201,6 +201,9 @@ function defineArcGISMapView(name: string, useSceneView: boolean) {
             if (destroyed) return;
 
             mapViewStateInternal(state).setController(ctrl);
+            // A design change redraws what the camera overlays read from the design
+            // (its attribution), as a camera change does.
+            mapViewStateInternal(state).setMapDesignTypeChangeListener(() => { cameraTick.value++; });
             mapViewStateInternal(state).setCameraPositionChangeListener(() => {
               cameraTick.value++;
             });
@@ -288,6 +291,7 @@ function defineArcGISMapView(name: string, useSceneView: boolean) {
 
       onBeforeUnmount(() => {
         destroyed = true;
+        mapViewStateInternal(state).setMapDesignTypeChangeListener(null);
         mapViewStateInternal(state).setCameraPositionChangeListener(null);
         mapViewStateInternal(state).setController(null);
         typedController.value = null;
