@@ -39,7 +39,7 @@
     "@mapconductor/js-for-arcgis": "^0.6.0"
   },
   "devDependencies": {
-    "@arcgis/core": "^5.1.27",
+    "@arcgis/core": "^5.2.13",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vue": "^3.5.47"
