@@ -35,6 +35,7 @@ import {
   usePolylineTilingOptions,
   useCircleTilingOptions,
   useMarkerRenderingSupport,
+  stackInfoBubbles,
 } from '@mapconductor/js-sdk-vue/internal';
 import {
   mapViewStateInternal,
@@ -353,7 +354,7 @@ function defineArcGISMapView(name: string, useSceneView: boolean) {
                 ? h(
                     'div',
                     { style: { position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' } },
-                    bubbleEntries.value.map((entry) => {
+                    stackInfoBubbles(bubbleEntries.value, state.cameraPosition).map((entry) => {
                       const screenOffset = typed.holder.toScreenOffset(entry.positionProvider());
                       if (!screenOffset) return null;
                       const icon = entry.icon;
