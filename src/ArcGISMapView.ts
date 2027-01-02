@@ -11,8 +11,8 @@ import {
   type PropType,
 } from 'vue';
 import '@arcgis/core/assets/esri/themes/light/main.css';
-import Attribution from '@arcgis/core/widgets/Attribution';
 import Zoom from '@arcgis/core/widgets/Zoom';
+import { mountAttribution } from './attribution';
 import {
   MapViewScope,
   MarkerAnimationLayer,
@@ -102,8 +102,9 @@ function ensureArcGISViewRootStyle(): void {
 }
 /*
   2D は tilt を「地図コンテナごと CSS で傾ける」方式で表現するため、view.ui の中にある
-  Esri 標準 UI（ズーム・帰属表示）は一緒に潰れ、200% に広げたぶん画面外へも出てしまう。
+  Esri 標準 UI（ズーム）は一緒に潰れ、200% に広げたぶん画面外へも出てしまう。
   同じウィジェットを変換の外側へ別途マウントしているので、内側の既定 UI は隠す。
+  （帰属表示は @arcgis/core 5.x から view.ui の外にある。mountAttribution を参照。）
   （view.ui.components = [] / view.ui.remove() は既に生成済みのウィジェットを
   取り除いてくれないため、CSS で確実に消す。）
 */
@@ -322,10 +323,10 @@ function defineArcGISMapView(name: string, useSceneView: boolean) {
         if (!zoomEl || !attributionEl) return;
 
         const zoom = new Zoom({ view, container: zoomEl });
-        const attribution = new Attribution({ view, container: attributionEl });
+        const unmountAttribution = mountAttribution(view, attributionEl);
         onCleanup(() => {
           zoom.destroy();
-          attribution.destroy();
+          unmountAttribution();
         });
       }, { flush: 'post' });
 
