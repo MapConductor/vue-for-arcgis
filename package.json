@@ -1,6 +1,6 @@
 {
   "name": "@mapconductor/vue-for-arcgis",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "arcgis provider for MapConductor Vue SDK",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -34,9 +34,9 @@
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@mapconductor/js-sdk-core": "^0.5.0",
-    "@mapconductor/js-sdk-vue": "^0.6.0",
-    "@mapconductor/js-for-arcgis": "^0.6.0"
+    "@mapconductor/js-sdk-core": "^0.5.2",
+    "@mapconductor/js-sdk-vue": "^0.6.1",
+    "@mapconductor/js-for-arcgis": "^0.6.1"
   },
   "devDependencies": {
     "@arcgis/core": "^5.2.13",
